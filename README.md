@@ -1,17 +1,24 @@
 # future_me
 
-A new Flutter project.
+미래 개발 관련 앱
 
-## Getting Started
+## 방법
 
-This project is a starting point for a Flutter application.
+앱 실행 한 이후에 영어 문학, 수능 문학, 통합 사회, 통합 과학 중에 한 가지를 선택하여 실행한다.
 
-A few resources to get you started if this is your first Flutter project:
+### 영어 문학
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Ai로 만들어진 짧은 문학 모음
+하루에 원하는 분량 만큼 읽을 수 있다.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 수능 문학
+
+작품 목록 (수능 특강 기준)
+작품별 심층 분석 내용 (주제, 구성, 표현, 출제 포인트 등)
+나중에 문제나 퀴즈 추가 가능
+
+### 통합 과학 / 통합 사회
+
+진도 단위로 개념 정리
+개념 확인용 문제 (객관식·서술형 등)
+틀린 문제 / 취약 개념 기록
