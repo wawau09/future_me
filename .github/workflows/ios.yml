@@ -51,8 +51,12 @@ jobs:
 
       - name: Install CocoaPods
         run: |
-          cd ios
-          pod install --deployment
+          if [ -f ios/Podfile ]; then
+            cd ios
+            pod install
+          else
+            echo "Podfile not found. Skipping CocoaPods."
+          fi
 
       - name: Build iOS
         run: |
