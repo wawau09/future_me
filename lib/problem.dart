@@ -38,6 +38,7 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   // Supabase에서 문제 불러오기
+  // Supabase에서 문제 불러오기
   Future<void> loadQuestions() async {
     try {
       final data = await Supabase.instance.client
@@ -45,10 +46,16 @@ class _QuizScreenState extends State<QuizScreen> {
           .select('question, answer, explanation')
           .eq('subject', widget.subject);
 
+      // 문제 목록을 섞기
+      final shuffledQuestions =
+          List<Map<String, dynamic>>.from(data);
+
+      shuffledQuestions.shuffle();
+
       if (!mounted) return;
 
       setState(() {
-        questions = List<Map<String, dynamic>>.from(data);
+        questions = shuffledQuestions;
         isLoading = false;
       });
     } catch (e) {
