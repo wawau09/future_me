@@ -5,8 +5,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 class QuizScreen extends StatefulWidget {
   final String subject;
+  final String chapter;
 
-  const QuizScreen(this.subject, {super.key});
+  const QuizScreen({
+    super.key,
+    required this.subject,
+    required this.chapter,
+  });
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -42,10 +47,10 @@ class _QuizScreenState extends State<QuizScreen> {
   Future<void> loadQuestions() async {
     try {
       final data = await Supabase.instance.client
-          .from('questions')
-          .select('question, answer, explanation')
-          .eq('subject', widget.subject);
-
+        .from('questions')
+        .select('question, answer, explanation')
+        .eq('subject', widget.subject)
+        .eq('chapter', widget.chapter);
       // 문제 목록을 섞기
       final shuffledQuestions =
           List<Map<String, dynamic>>.from(data);

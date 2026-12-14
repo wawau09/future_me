@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:math' as math;
 import 'package:future_me/problem.dart';
+import 'package:future_me/SubjectDetailScreen.dart';
 
 int Top = 20;
 
@@ -82,14 +83,13 @@ class WalletPage extends StatelessWidget {
                           width: canvasWidth * (360 / 402),
                           height: 230 * scale,
                           title: 'English Novel',
-                          subtitle: 'novel name.',
                           color: const Color(0xFFFFD4D4),
                           scale: scale,
                           onPressed: () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const QuizScreen("science"),
+                                builder: (context) => const SubjectDetailScreen("English Novel"),
                               ),
                             );
                           },
@@ -103,14 +103,13 @@ class WalletPage extends StatelessWidget {
                           width: canvasWidth * (360 / 402),
                           height: 230 * scale,
                           title: '고전 시가',
-                          subtitle: 'novel name.',
                           color: const Color(0xFFD8F5CB),
                           scale: scale,
                           onPressed: () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const QuizScreen("고전 시가"),
+                                builder: (context) => const SubjectDetailScreen("고전 시가"),
                               ),
                             );
                           },
@@ -124,14 +123,13 @@ class WalletPage extends StatelessWidget {
                           width: canvasWidth * (360 / 402),
                           height: 230 * scale,
                           title: '현대 시',
-                          subtitle: 'novel name.',
                           color: const Color(0xFFDDCDCD),
                           scale: scale,
                           onPressed: () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const QuizScreen("현대 시"),
+                                builder: (context) => const SubjectDetailScreen("현대 시"),
                               ),
                             );
                           },
@@ -145,14 +143,13 @@ class WalletPage extends StatelessWidget {
                           width: canvasWidth * (360 / 402),
                           height: 230 * scale,
                           title: '통합 과학',
-                          subtitle: 'novel name.',
                           color: const Color.fromARGB(255, 215, 254, 255),
                           scale: scale,
                           onPressed: () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const QuizScreen("통합 과학"),
+                                builder: (context) => const SubjectDetailScreen("통합 과학"),
                               ),
                             );
                           },
@@ -166,14 +163,13 @@ class WalletPage extends StatelessWidget {
                           width: canvasWidth * (360 / 402),
                           height: 230 * scale,
                           title: '통합 사회',
-                          subtitle: 'novel name.',
                           color: const Color.fromARGB(255, 190, 129, 190),
                           scale: scale,
                           onPressed: () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const QuizScreen("통합 사회"),
+                                builder: (context) => const SubjectDetailScreen("통합 사회"),
                               ),
                             );
                           },
@@ -195,7 +191,6 @@ class SubjectCard extends StatelessWidget {
   final double width;
   final double height;
   final String title;
-  final String subtitle;
   final Color color;
   final double scale;
   final VoidCallback onPressed;
@@ -205,7 +200,6 @@ class SubjectCard extends StatelessWidget {
     required this.width,
     required this.height,
     required this.title,
-    required this.subtitle,
     required this.color,
     required this.scale,
     required this.onPressed,
@@ -242,21 +236,6 @@ class SubjectCard extends StatelessWidget {
                   fontSize: 20 * scale,
                   fontFamily: 'Instrument Sans',
                   fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-
-            // 카드 설명
-            Positioned(
-              left: 19 * scale,
-              top: 48 * scale,
-              child: Text(
-                subtitle,
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 10 * scale,
-                  fontFamily: 'Instrument Sans',
-                  fontWeight: FontWeight.w400,
                 ),
               ),
             ),
